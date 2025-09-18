@@ -39,7 +39,9 @@ function Button() {
   return (
     <div>
       <h4>Score : {count}</h4>
-      <button onClick={increase}>Single</button>
+      <button className="text-amber-400" onClick={increase}>
+        Single
+      </button>
       <button onClick={increase4}>Four</button>
       <button onClick={increase6}>six</button>
     </div>

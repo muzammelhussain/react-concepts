@@ -3,8 +3,8 @@ import { useState } from "react";
 export default function Buttons() {
   return (
     <div>
-      <Button1></Button1>
-      <Button2></Button2>
+      <Button1 name="first"></Button1>
+      <Button2 name="second"></Button2>
       <Button3></Button3>
       <InputBox></InputBox>
       <Button4></Button4>
@@ -17,10 +17,10 @@ export default function Buttons() {
 
 // You can directly put an arrow function inside the event handler.
 
-function Button1() {
+function Button1(props) {
   return (
     <button onClick={() => alert("Button 1 Clicked! by using arrow function")}>
-      Click Me 1
+      Click Me 1{props.name}
     </button>
   );
 }
@@ -29,12 +29,12 @@ function Button1() {
 
 // Pass a function reference to the event handler.
 
-function Button2() {
+function Button2({ name }) {
   function handleClick() {
     alert("Button 2 Clicked! by using function reference");
   }
 
-  return <button onClick={handleClick}>Click Me 2</button>;
+  return <button onClick={handleClick}>Click Me 2 {name}</button>;
 }
 
 // 3. Event Object (event)
